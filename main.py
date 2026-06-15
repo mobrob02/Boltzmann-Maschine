@@ -78,11 +78,11 @@ def generate_new_images(batchsize, generation_steps, a, b, w, random_key, num_vi
 
     return v
 
-def plot_generated_images(width, height, batchsize, generation_steps, a, b, w, random_key, num_visible):
+def plot_generated_images(width, height, generation_steps, a, b, w, random_key, num_visible):
     fig, axes = plt.subplots(5, 10, figsize=(20, 10))
-    v = generate_new_images(batchsize, generation_steps, a, b, w, random_key, num_visible)
+    v = generate_new_images(50, generation_steps, a, b, w, random_key, num_visible)
     for i, ax in enumerate(axes.flat):
-        if i < batchsize:
+        if i < 50:
             img_2d = jnp.reshape(v[i], (height, width)) # 2D-Bilder (sollen Rechtecke zeigen)
             ax.imshow(img_2d, interpolation='nearest')
         ax.axis('off')
